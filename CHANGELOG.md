@@ -1,8 +1,8 @@
 # Changelog
 
-## [6.0.1](https://github.com/roadrunner-server/sqs/compare/v6.0.0...v6.0.1) (2026-12-01)
+## 6.0.1 (2026-12-01)
 
+### 🎯 Core
 
-### Miscellaneous Chores
-
-* **deps:** update dependencies, Go workspace toolchain, and CI to PHP 8.6 ([b9a25df](https://github.com/roadrunner-server/sqs/commit/b9a25dfa0f9d234333d93531f0b82e9eda50f891))
+- ✨ **JSON v2**: Migrate JSON encoding and decoding to `encoding/json/v2`. The JSON encoder rejects invalid UTF-8 strings. See [PR #898](https://github.com/roadrunner-server/sqs/pull/898).
+- 📦 **Dependencies**: Update `github.com/aws/aws-sdk-go-v2` to `v1.49.0`, `github.com/aws/aws-sdk-go-v2/config` to `v1.33.24`, `github.com/aws/aws-sdk-go-v2/credentials` to `v1.21.6`, `github.com/aws/aws-sdk-go-v2/service/sqs` to `v1.53.3`, `github.com/aws/smithy-go` to `v1.28.12`, `github.com/roadrunner-server/api-plugins/v6` to `v6.0.0`, `github.com/roadrunner-server/endure/v2` to `v2.7.2`, `github.com/roadrunner-server/errors` to `v1.6.0`, `github.com/roadrunner-server/goridge/v4` to `v4.0.1`, `github.com/roadrunner-server/jobs/v6` to `v6.1.2`, `github.com/roadrunner-server/pool/v2` to `v2.0.1`, `github.com/roadrunner-server/rpc/v6` to `v6.0.1`, and the Go toolchain in `go.mod`, `tests/go.mod`, and `go.work` to `go1.27.4`.
