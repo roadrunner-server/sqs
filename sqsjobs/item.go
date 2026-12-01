@@ -2,6 +2,7 @@ package sqsjobs
 
 import (
 	"context"
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	stderr "errors"
 	"maps"
@@ -123,6 +124,8 @@ func (i *Item) Context() ([]byte, error) {
 			Queue:    i.Options.Queue,
 			Pipeline: i.Options.Pipeline,
 		},
+		// Broker headers can contain non-UTF-8 bytes.
+		jsontext.AllowInvalidUTF8(true),
 	)
 
 	if err != nil {
@@ -285,7 +288,8 @@ func (i *Item) dedupID() string {
 
 func (i *Item) pack(queueURL, origQueue *string, mg string) (*sqs.SendMessageInput, error) {
 	// pack a header map
-	data, err := json.Marshal(i.headers)
+	// Broker headers can contain non-UTF-8 bytes.
+	data, err := json.Marshal(i.headers, jsontext.AllowInvalidUTF8(true))
 	if err != nil {
 		return nil, err
 	}
@@ -311,7 +315,7 @@ func (i *Item) pack(queueURL, origQueue *string, mg string) (*sqs.SendMessageInp
 func (c *Driver) unpack(msg *types.Message) *Item {
 	h := make(map[string][]string)
 	if _, ok := msg.MessageAttributes[jobs.RRHeaders]; ok {
-		err := json.Unmarshal(msg.MessageAttributes[jobs.RRHeaders].BinaryValue, &h)
+		err := json.Unmarshal(msg.MessageAttributes[jobs.RRHeaders].BinaryValue, &h, jsontext.AllowInvalidUTF8(true))
 		if err != nil {
 			c.log.Debug("failed to unpack the headers, not a JSON", "error", err)
 		}
