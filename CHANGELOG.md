@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.2](https://github.com/roadrunner-server/sqs/compare/v6.0.1...v6.0.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **sqs:** replace invalid UTF-8 bytes in broker headers JSON ([#918](https://github.com/roadrunner-server/sqs/issues/918)) ([4076571](https://github.com/roadrunner-server/sqs/commit/4076571e8dd7398958fe2325314c53925caae478))
+
 ## 6.0.1 (2026-12-01)
 
 ### 🎯 Core
