@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.3](https://github.com/roadrunner-server/sqs/compare/v6.0.2...v6.0.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **otel:** propagate trace headers case-insensitively and use noop fallback ([#926](https://github.com/roadrunner-server/sqs/issues/926)) ([9abc96f](https://github.com/roadrunner-server/sqs/commit/9abc96ffb5d08e5fc26d3b862b265bbef0be9fed))
+
 ## [6.0.2](https://github.com/roadrunner-server/sqs/compare/v6.0.1...v6.0.2) (2026-12-01)
 
 
