@@ -23,6 +23,7 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/trace"
+	"go.opentelemetry.io/otel/trace/noop"
 )
 
 const (
@@ -51,7 +52,7 @@ type Driver struct {
 	pipeline    atomic.Pointer[jobs.Pipeline]
 	skipDeclare bool
 
-	tracer *sdktrace.TracerProvider
+	tracer trace.TracerProvider
 	prop   propagation.TextMapPropagator
 
 	// func to cancel listener
@@ -88,8 +89,9 @@ func FromConfig(_ context.Context, tracer *sdktrace.TracerProvider, configKey st
 		return nil, errors.E(op, errors.Errorf("no configuration by provided key: %s", configKey))
 	}
 
-	if tracer == nil {
-		tracer = sdktrace.NewTracerProvider()
+	var tp trace.TracerProvider = noop.NewTracerProvider()
+	if tracer != nil {
+		tp = tracer
 	}
 
 	prop := propagation.NewCompositeTextMapPropagator(propagation.TraceContext{}, propagation.Baggage{}, jprop.Jaeger{})
@@ -116,7 +118,7 @@ func FromConfig(_ context.Context, tracer *sdktrace.TracerProvider, configKey st
 
 	// initialize job Driver
 	jb := &Driver{
-		tracer:                 tracer,
+		tracer:                 tp,
 		prop:                   prop,
 		cond:                   sync.Cond{L: &sync.Mutex{}},
 		pq:                     pq,
@@ -164,8 +166,9 @@ func FromConfig(_ context.Context, tracer *sdktrace.TracerProvider, configKey st
 func FromPipeline(_ context.Context, tracer *sdktrace.TracerProvider, pipe jobs.Pipeline, log *slog.Logger, cfg Configurer, pq jobs.Queue) (*Driver, error) {
 	const op = errors.Op("new_sqs_consumer")
 
-	if tracer == nil {
-		tracer = sdktrace.NewTracerProvider()
+	var tp trace.TracerProvider = noop.NewTracerProvider()
+	if tracer != nil {
+		tp = tracer
 	}
 
 	prop := propagation.NewCompositeTextMapPropagator(propagation.TraceContext{}, propagation.Baggage{}, jprop.Jaeger{})
@@ -220,7 +223,7 @@ func FromPipeline(_ context.Context, tracer *sdktrace.TracerProvider, pipe jobs.
 
 	// initialize job Driver
 	jb := &Driver{
-		tracer:                 tracer,
+		tracer:                 tp,
 		prop:                   prop,
 		cond:                   sync.Cond{L: &sync.Mutex{}},
 		pq:                     pq,
@@ -269,7 +272,7 @@ func (c *Driver) Push(ctx context.Context, jb jobs.Message) error {
 	const op = errors.Op("sqs_push")
 	// check if the pipeline registered
 
-	ctx, span := trace.SpanFromContext(ctx).TracerProvider().Tracer(tracerName).Start(ctx, "sqs_push")
+	ctx, span := c.tracer.Tracer(tracerName).Start(ctx, "sqs_push")
 	defer span.End()
 
 	// load atomic value
@@ -457,7 +460,12 @@ func (c *Driver) State(ctx context.Context) (*jobs.State, error) {
 }
 
 func (c *Driver) handleItem(ctx context.Context, msg *Item) error {
-	c.prop.Inject(ctx, propagation.HeaderCarrier(msg.headers))
+	if trace.SpanFromContext(ctx).IsRecording() {
+		if msg.headers == nil {
+			msg.headers = make(map[string][]string, 2)
+		}
+		c.prop.Inject(ctx, headerCarrier(msg.headers))
+	}
 
 	d, err := msg.pack(c.queueURL, c.queue, c.messageGroupID)
 	if err != nil {
