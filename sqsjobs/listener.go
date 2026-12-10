@@ -9,7 +9,6 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/sqs"
 	"github.com/aws/aws-sdk-go-v2/service/sqs/types"
 	"github.com/aws/smithy-go"
-	"go.opentelemetry.io/otel/propagation"
 )
 
 const (
@@ -95,7 +94,7 @@ func (c *Driver) listen(ctx context.Context) { //nolint:gocognit
 					c.log.Debug("receive message", "ID", m.MessageId)
 					item := c.unpack(&m)
 
-					ctxspan, span := c.tracer.Tracer(tracerName).Start(c.prop.Extract(ctx, propagation.HeaderCarrier(item.headers)), "sqs_listener")
+					ctxspan, span := c.tracer.Tracer(tracerName).Start(c.prop.Extract(ctx, headerCarrier(item.headers)), "sqs_listener")
 
 					if item.Options.AutoAck {
 						ctxT, cancel := context.WithTimeout(ctx, time.Minute)
@@ -126,7 +125,9 @@ func (c *Driver) listen(ctx context.Context) { //nolint:gocognit
 						item.headers[k] = []string{v}
 					}
 
-					c.prop.Inject(ctxspan, propagation.HeaderCarrier(item.headers))
+					if span.IsRecording() {
+						c.prop.Inject(ctxspan, headerCarrier(item.headers))
+					}
 
 					c.pq.Insert(item)
 					// increase the current number of messages
