@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.4 (2026-12-23)
+
+### 🎯 Core
+
+- 📦 **Dependencies**: Update AWS SDK v2 (`aws-sdk-go-v2` `v1.51.2`, `config` `v1.34.3`, `credentials` `v1.22.3`, `service/sqs` `v1.55.3`, `github.com/aws/smithy-go` `v1.32.0`), `google.golang.org/genproto`, and test dependencies.
+
 ## 6.0.3 (2026-12-11)
 
 ### 🎯 Core
