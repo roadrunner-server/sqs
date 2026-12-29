@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.5 (2026-12-29)
+
+### 🎯 Core
+
+- 📦 **Dependencies**: Update `github.com/roadrunner-server/endure/v2` to `v2.7.3`, AWS SDK v2 (`aws-sdk-go-v2` `v1.51.3`, `config` `v1.34.4`, `credentials` `v1.22.4`, `service/sqs` `v1.55.4`, `github.com/aws/smithy-go` `v1.33.1`), and test dependencies.
+
 ## 6.0.4 (2026-12-23)
 
 ### 🎯 Core
