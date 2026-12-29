@@ -1,11 +1,10 @@
 # Changelog
 
-## [6.0.5](https://github.com/roadrunner-server/sqs/compare/v6.0.4...v6.0.5) (2026-12-29)
+## 6.0.5 (2026-12-29)
 
+### 🎯 Core
 
-### Miscellaneous Chores
-
-* **release:** prepare v6.0.5 release ([cb07c72](https://github.com/roadrunner-server/sqs/commit/cb07c7289637cb14caff2b54efe8cea9a854ea57))
+- 📦 **Dependencies**: Update `github.com/roadrunner-server/endure/v2` to `v2.7.3`, AWS SDK v2 (`aws-sdk-go-v2` `v1.51.3`, `config` `v1.34.4`, `credentials` `v1.22.4`, `service/sqs` `v1.55.4`, `github.com/aws/smithy-go` `v1.33.1`), and test dependencies.
 
 ## 6.0.4 (2026-12-23)
 
