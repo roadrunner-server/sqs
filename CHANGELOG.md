@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.5](https://github.com/roadrunner-server/sqs/compare/v6.0.4...v6.0.5) (2026-12-29)
+
+
+### Miscellaneous Chores
+
+* **release:** prepare v6.0.5 release ([cb07c72](https://github.com/roadrunner-server/sqs/commit/cb07c7289637cb14caff2b54efe8cea9a854ea57))
+
 ## 6.0.4 (2026-12-23)
 
 ### 🎯 Core
