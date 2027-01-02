@@ -96,8 +96,8 @@ github.com/roadrunner-server/informer/v6 v6.0.1 h1:LdbKfXh2EDCtblvJkFbApDbtmvw2X
 github.com/roadrunner-server/informer/v6 v6.0.1/go.mod h1:p4gfSCNCycvuzmXFNsQvMfenoILxLBa6CuQqir0/Zlc=
 github.com/roadrunner-server/jobs/v6 v6.2.1 h1:xzZH5h8dGU+wGhO+D+3RGhgv53oSTSL0Wq2Jj4CteZk=
 github.com/roadrunner-server/jobs/v6 v6.2.1/go.mod h1:J4aBX8c+Am5NupPl0FBQD+Wf6wAGI9//NmFxGxWfVDg=
-github.com/roadrunner-server/logger/v6 v6.0.1 h1:7X5iBGQyDigxSiu/yYRlhBdOmDXk0riWW1hRdaPFo/s=
-github.com/roadrunner-server/logger/v6 v6.0.1/go.mod h1:jios7/abDpMj3bwvT7pn/KBaFxy/0+IQth4PMzjHbBU=
+github.com/roadrunner-server/logger/v6 v6.0.2 h1:c8afqbDGQd9N/GxhK1HAJ4tNeYfNqLt2BucamuysYNc=
+github.com/roadrunner-server/logger/v6 v6.0.2/go.mod h1:SkY2WbeXNeusTnNb/nFvH2Esqa8wS0eWxRCVvC8fP6A=
 github.com/roadrunner-server/pool/v2 v2.1.1 h1:yYxOu156LB1dcMzGhnvJghiD/X8i5erZGCgOLJOKxHg=
 github.com/roadrunner-server/pool/v2 v2.1.1/go.mod h1:5PO6xI0R7tJ0DY4sw3NxkKRhQO6J1GcPK65uLDPgDV4=
 github.com/roadrunner-server/priority_queue v1.2.0 h1:d886ba17GnE2WQ8NI+bwPNpyyqbqbV99tOSiMXheykI=
